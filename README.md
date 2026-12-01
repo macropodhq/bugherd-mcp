@@ -14,7 +14,7 @@ Once connected, you can use your AI tool to help with common operations like:
 - Creating and updating tasks
 - Adding comments
 - Managing assignees, tags, and attachments
-- Creatign & updating project details
+- Creating & updating project details
 
 To find out more, read the [Getting Started Guide](https://support.bugherd.com/en/articles/14835206-getting-started-with-the-bugherd-mcp-server), or checkout the **Install Guides** below.
 
@@ -71,11 +71,13 @@ Or copy the folders inside `skills/` yourself:
 
 AI tools that support the [MCP skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) load these skills straight from the BugHerd MCP server, so there's nothing to install.
 
-### Best results with pinned feedback
+### Best practice when creating task(s)
 
 These skills match hosted MCP server 1.5.0.
 
-When your AI tool can run code, it should pin every task and attach a screenshot, installing a headless browser if it needs one. `get_pin_script` links a ready-to-run Playwright capture script that measures, screenshots and uploads in two commands. Pinning from fetched page HTML is a last resort for tools that cannot run code at all, and those tasks have no screenshot. A file attached to a task is not the pin, and it is not the screenshot shown in the sidebar. If the site needs a login, the agent's browser should be signed in. Start a new chat if the pinning tools are missing from the tool list.
+When a task relates to a visible element on the webpage you will want your agent to attach a "pin" and a screenshot. To do this your AI agent can run code by calling `get_pin_script` (a ready-to-run Playwright capture script that measures, screenshots and uploads in two commands) to pin every task and attach a screenshot.
+
+For AI agents that cannot run code at all, pinning from fetched page HTML is a last resort as those tasks will have no screenshot and the pin position may not match it's actual position when a page is loaded in the browser. Note: A file attached to a task is not the pin, and it is not the screenshot shown in the sidebar. If the site needs a login, the agent's browser should be signed in. Start a new chat if the pinning tools are missing from the tool list.
 
 ## Security & Authentication
 
