@@ -50,12 +50,14 @@ The [`skills/`](skills) folder contains [Agent Skills](https://agentskills.io) t
 
 | Skill | Helps your agent |
 |---|---|
-| [`bugherd-basics`](skills/bugherd-basics/SKILL.md) | Find the right project, and understand websites, design assets, members, clients and share links |
-| [`bugherd-reading-tasks`](skills/bugherd-reading-tasks/SKILL.md) | Understand a task: the issue, the page, the element, the screenshot and attachments |
-| [`bugherd-creating-feedback`](skills/bugherd-creating-feedback/SKILL.md) | Create feedback from reviews and checklists, including pinned feedback with screenshots |
-| [`bugherd-triage`](skills/bugherd-triage/SKILL.md) | Review and organise feedback: statuses, assignees, tags, and flagging what needs a person |
-| [`bugherd-fix-with-review`](skills/bugherd-fix-with-review/SKILL.md) | Take feedback through to a code fix, with you approving each step |
+| [`bugherd-projects`](skills/bugherd-projects/SKILL.md) | Find the right project, and understand websites, design assets, members, clients and share links |
+| [`bugherd-read-tasks`](skills/bugherd-read-tasks/SKILL.md) | Understand a task: the issue, the page, the element, the screenshot and attachments |
+| [`bugherd-create-tasks`](skills/bugherd-create-tasks/SKILL.md) | Create tasks, including pinned feedback with screenshots |
+| [`bugherd-triage-tasks`](skills/bugherd-triage-tasks/SKILL.md) | Review and organise feedback: statuses, assignees, tags, and flagging what needs a person |
+| [`bugherd-fix-tasks`](skills/bugherd-fix-tasks/SKILL.md) | Take a task through to a code fix, with you approving each step |
 | [`bugherd-reporting`](skills/bugherd-reporting/SKILL.md) | Summarise activity for standups and client meetings |
+
+If you installed `bugherd-basics`, `bugherd-reading-tasks`, `bugherd-creating-feedback`, `bugherd-triage` or `bugherd-fix-with-review`, replace those folders with the names in this table.
 
 ### Install the skills
 
@@ -73,7 +75,7 @@ AI tools that support the [MCP skills extension](https://modelcontextprotocol.io
 
 ### Best results with pinned feedback
 
-These skills match hosted MCP server 1.5.0.
+These skills match hosted MCP server 1.5.1.
 
 When your AI tool can run code, it should pin every task and attach a screenshot, installing a headless browser if it needs one. `get_pin_script` links a ready-to-run Playwright capture script that measures, screenshots and uploads in two commands. Pinning from fetched page HTML is a last resort for tools that cannot run code at all, and those tasks have no screenshot. A file attached to a task is not the pin, and it is not the screenshot shown in the sidebar. If the site needs a login, the agent's browser should be signed in. Start a new chat if the pinning tools are missing from the tool list.
 
