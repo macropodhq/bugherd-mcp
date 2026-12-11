@@ -56,6 +56,8 @@ The [`skills/`](skills) folder contains [Agent Skills](https://agentskills.io) t
 | [`bugherd-triage-tasks`](skills/bugherd-triage-tasks/SKILL.md) | Review and organise feedback: statuses, assignees, tags, and flagging what needs a person |
 | [`bugherd-fix-tasks`](skills/bugherd-fix-tasks/SKILL.md) | Take a task through to a code fix, with you approving each step |
 | [`bugherd-reporting`](skills/bugherd-reporting/SKILL.md) | Summarise activity for standups and client meetings |
+| [`bugherd-setup-copilot`](skills/bugherd-setup-copilot/SKILL.md) | Connect GitHub Copilot as a developer agent |
+| [`bugherd-setup-claude`](skills/bugherd-setup-claude/SKILL.md) | Connect Claude as a developer agent |
 
 If you installed `bugherd-basics`, `bugherd-reading-tasks`, `bugherd-creating-feedback`, `bugherd-triage` or `bugherd-fix-with-review`, replace those folders with the names in this table.
 
