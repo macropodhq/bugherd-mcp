@@ -2,11 +2,11 @@
 
 Connect [BugHerd](https://bugherd.com) to your AI coding assistant via MCP (Model Context Protocol) so you can work with projects and tasks directly from your AI tool.
 
-This repo is maintained by the [BugHerd](https://bugherd.com) core team and will updated with the most recent links & guides for using the BugHerd MCP.
+This repo is maintained by the [BugHerd](https://bugherd.com) core team and is updated with the latest links and guides for using the BugHerd MCP.
 
 ## What is BugHerd MCP?
 
-[BugHerd MCP](https://bugherd.com) is a remote MCP server that gives AI assistants secure access to BugHerd project/task workflows.
+[BugHerd MCP](https://bugherd.com) is a remote MCP server that gives AI assistants secure access to BugHerd project and task workflows.
 
 Once connected, you can use your AI tool to help with common operations like:
 
@@ -14,9 +14,11 @@ Once connected, you can use your AI tool to help with common operations like:
 - Creating and updating tasks
 - Adding comments
 - Managing assignees, tags, and attachments
-- Creatign & updating project details
+- Creating and updating project details
+- Assigning a developer agent to a task, or mentioning one in a comment, so it starts work
+- Connecting GitHub Copilot or Claude as a developer agent
 
-To find out more, read the [Getting Started Guide](https://support.bugherd.com/en/articles/14835206-getting-started-with-the-bugherd-mcp-server), or checkout the **Install Guides** below.
+To find out more, read the [Getting Started Guide](https://support.bugherd.com/en/articles/14835206-getting-started-with-the-bugherd-mcp-server), or check the **Install Guides** below.
 
 ## Quick Start
 
@@ -43,7 +45,6 @@ Use the guide for your preferred client:
 - [Windsurf](https://support.bugherd.com/en/articles/14835272-bugherd-and-windsurf-integration)
 - [Other AI tools](https://support.bugherd.com/en/articles/14835958-bugherd-and-other-ai-tools)
 
-
 ## Agent Skills
 
 The [`skills/`](skills) folder contains [Agent Skills](https://agentskills.io) that teach your AI tool how to get the most out of the BugHerd MCP:
@@ -56,8 +57,8 @@ The [`skills/`](skills) folder contains [Agent Skills](https://agentskills.io) t
 | [`bugherd-triage-tasks`](skills/bugherd-triage-tasks/SKILL.md) | Review and organise feedback: statuses, assignees, tags, and flagging what needs a person |
 | [`bugherd-fix-tasks`](skills/bugherd-fix-tasks/SKILL.md) | Take a task through to a code fix, with you approving each step |
 | [`bugherd-reporting`](skills/bugherd-reporting/SKILL.md) | Summarise activity for standups and client meetings |
-| [`bugherd-setup-copilot`](skills/bugherd-setup-copilot/SKILL.md) | Connect GitHub Copilot as a developer agent |
-| [`bugherd-setup-claude`](skills/bugherd-setup-claude/SKILL.md) | Connect Claude as a developer agent |
+| [`bugherd-setup-copilot`](skills/bugherd-setup-copilot/SKILL.md) | Connect GitHub Copilot as a developer agent. Confirm the repository and branch before saving |
+| [`bugherd-setup-claude`](skills/bugherd-setup-claude/SKILL.md) | Connect Claude as a developer agent. Open the setup in Claude Code, then save the Fire URL and trigger token with `update_claude_setup`. That call creates the project's Developer role, so assigning or mentioning it starts a run |
 
 If you installed `bugherd-basics`, `bugherd-reading-tasks`, `bugherd-creating-feedback`, `bugherd-triage` or `bugherd-fix-with-review`, replace those folders with the names in this table.
 
@@ -77,7 +78,7 @@ AI tools that support the [MCP skills extension](https://modelcontextprotocol.io
 
 ### Best results with pinned feedback
 
-These skills match hosted MCP server 1.5.2.
+These skills match MCP server 1.9.0.
 
 When your AI tool can run code, it should pin every task and attach a screenshot, installing a headless browser if it needs one. `get_pin_script` links a ready-to-run Playwright capture script that measures, screenshots and uploads in two commands. Pinning from fetched page HTML is a last resort for tools that cannot run code at all, and those tasks have no screenshot. A file attached to a task is not the pin, and it is not the screenshot shown in the sidebar. If the site needs a login, the agent's browser should be signed in. Start a new chat if the pinning tools are missing from the tool list.
 
